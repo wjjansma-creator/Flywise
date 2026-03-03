@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyWise - Drone Flight Advisory</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i data-lucide="navigation"></i>
+                <h1>FlyWise</h1>
+            </div>
+            <div id="status-badge" class="badge">Checking...</div>
+        </header>
+
+        <main>
+            <section class="safety-indicator">
+                <div class="indicator-ring" id="indicator-ring">
+                    <div class="indicator-content">
+                        <span class="label">STATUS</span>
+                        <h2 id="safety-status">LOADING</h2>
+                        <p id="safety-message">Initializing safety check...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card glass">
+                    <i data-lucide="wind"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Wind</span>
+                        <span class="stat-value" id="wind-value">-- km/h</span>
+                    </div>
+                </div>
+                <div class="stat-card glass">
+                    <i data-lucide="eye"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Visibility</span>
+                        <span class="stat-value" id="visibility-value">-- km</span>
+                    </div>
+                </div>
+                <div class="stat-card glass">
+                    <i data-lucide="cloud-rain"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Rain</span>
+                        <span class="stat-value" id="rain-value">-- mm</span>
+                    </div>
+                </div>
+                <div class="stat-card glass">
+                    <i data-lucide="map-pin"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Zones</span>
+                        <span class="stat-value" id="zones-value">Checking...</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="map-section glass">
+                <div id="map"></div>
+            </section>
+        </main>
+
+        <div id="loader" class="loader-overlay">
+            <div class="spinner"></div>
+            <p>Locating your drone...</p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
